@@ -1,0 +1,23 @@
+name: autoevidence_sync_mobile
+description: AutoEvidence Sync Android MVP client for automatic local Wi-Fi evidence upload.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  mobile_scanner: ^6.0.2
+  dio: ^5.7.0
+  shared_preferences: ^2.3.3
+  crypto: ^3.0.6
+  photo_manager: ^3.6.3
+  permission_handler: ^11.3.1
+  device_info_plus: ^11.2.0
+  path: ^1.9.0
+  workmanager: ">=0.7.0 <1.0.0"
+
+flutter:
+  uses-material-design: true

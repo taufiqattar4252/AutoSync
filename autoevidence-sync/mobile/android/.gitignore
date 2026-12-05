@@ -1,0 +1,15 @@
+gradle-app.setting
+!gradle-wrapper.jar
+!gradle-wrapper.properties
+.gradle/
+.kotlin/
+/captures/
+/gradlew
+/gradlew.bat
+/local.properties
+GeneratedPluginRegistrant.java
+*.apk
+*.aab
+*.jks
+*.keystore
+key.properties

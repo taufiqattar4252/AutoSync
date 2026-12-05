@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AutoEvidence Sync — Pair Phone</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        background: #ffffff;
+        color: #111827;
+      }
+      body {
+        border: 1px solid #e2e8f0;
+        display: flex;
+        flex-direction: column;
+      }
+      .titlebar {
+        -webkit-app-region: drag;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        border-bottom: 1px solid #e2e8f0;
+        background: #f8fafc;
+        flex-shrink: 0;
+      }
+      .title {
+        font-size: 13px;
+        font-weight: 600;
+        color: #0f172a;
+        letter-spacing: -0.01em;
+      }
+      .close-btn {
+        -webkit-app-region: no-drag;
+        border: none;
+        background: transparent;
+        font-size: 18px;
+        line-height: 1;
+        color: #64748b;
+        cursor: pointer;
+        padding: 4px 8px;
+        border-radius: 6px;
+      }
+      .close-btn:hover {
+        background: #e2e8f0;
+        color: #0f172a;
+      }
+      .content {
+        flex: 1;
+        padding: 18px 22px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        overflow-y: auto;
+      }
+      .qr-box {
+        width: 192px;
+        height: 192px;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+        padding: 8px;
+        margin-bottom: 10px;
+        flex-shrink: 0;
+      }
+      .qr-box img {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .hint {
+        font-size: 12.5px;
+        color: #475569;
+        margin: 0 0 14px;
+      }
+      .meta {
+        width: 100%;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 12px 14px;
+        text-align: left;
+        font-size: 12px;
+        line-height: 1.5;
+        color: #1e293b;
+        margin-bottom: 16px;
+      }
+      .meta-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 4px;
+      }
+      .meta-label {
+        color: #64748b;
+        font-weight: 600;
+      }
+      .meta-val {
+        font-weight: 500;
+        color: #0f172a;
+      }
+      .json-text {
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid #e2e8f0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 10.5px;
+        line-height: 1.45;
+        word-break: break-all;
+        color: #334155;
+        user-select: text;
+      }
+      .btn {
+        width: 100%;
+        padding: 10px 16px;
+        border: none;
+        border-radius: 8px;
+        background: #4f46e5;
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .btn:hover {
+        background: #4338ca;
+      }
+      .btn:disabled {
+        background: #94a3b8;
+        cursor: not-allowed;
+      }
+      .stopped {
+        font-size: 12px;
+        color: #b91c1c;
+        padding: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="titlebar">
+      <span class="title">AutoEvidence Sync — Pair Phone</span>
+      <button id="closeBtn" class="close-btn" title="Close">&times;</button>
+    </div>
+
+    <div class="content">
+      <div class="qr-box">
+        <img id="qrImage" alt="Pairing QR Code" />
+        <span id="stoppedText" class="stopped" style="display: none;">
+          Receiver is stopped.<br />Start it from the tray menu.
+        </span>
+      </div>
+
+      <p class="hint">Scan this with the AutoEvidence mobile app</p>
+
+      <div class="meta">
+        <div class="meta-row">
+          <span class="meta-label">Receiver</span>
+          <span id="hostPort" class="meta-val">—</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Employee ID</span>
+          <span id="employeeId" class="meta-val">—</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Token</span>
+          <span id="tokenShort" class="meta-val">—</span>
+        </div>
+        <div id="jsonText" class="json-text">—</div>
+      </div>
+
+      <button id="regenBtn" class="btn">Regenerate token</button>
+    </div>
+
+    <script src="pairing.js"></script>
+  </body>
+</html>

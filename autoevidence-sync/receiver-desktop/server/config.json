@@ -1,0 +1,12 @@
+{
+  "employeeId": "EMP001",
+  "saveRoot": "~/AutoEvidenceSync",
+  "maxFileSizeMB": 500,
+  "allowedMimeTypes": [
+    "video/mp4",
+    "video/webm",
+    "image/png",
+    "image/jpeg"
+  ]
+}
+
